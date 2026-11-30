@@ -461,7 +461,7 @@ dependencies = [
 
 [[package]]
 name = "banshee"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "arboard",
  "audioadapter-buffers",
@@ -523,7 +523,7 @@ dependencies = [
 
 [[package]]
 name = "banshee-app"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "banshee-common",
  "objc2 0.6.5",
@@ -541,7 +541,7 @@ dependencies = [
 
 [[package]]
 name = "banshee-common"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "dirs",
  "jiff",
