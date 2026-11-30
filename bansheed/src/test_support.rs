@@ -19,6 +19,10 @@ pub fn silero() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/data/silero_vad.onnx")
 }
 
+/// A base URL that refuses every connection. A port-0 bind never picks port 9,
+/// so no test server can take it.
+pub const UNREACHABLE_BASE_URL: &str = "http://127.0.0.1:9/v1";
+
 /// Reads one HTTP request off a loopback stream: the head, then as many body
 /// bytes as its Content-Length names, and none when it names no length.
 pub fn read_request(stream: &mut std::net::TcpStream) -> String {

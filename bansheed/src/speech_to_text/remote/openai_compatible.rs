@@ -336,9 +336,7 @@ mod tests {
 
     #[test]
     fn a_server_that_is_not_there_names_the_host() {
-        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-        let base_url = format!("http://{}/v1", listener.local_addr().unwrap());
-        drop(listener);
+        let base_url = crate::test_support::UNREACHABLE_BASE_URL.to_string();
         let error = transcriber(base_url, false)
             .transcribe(&[0.0; 160])
             .unwrap_err();

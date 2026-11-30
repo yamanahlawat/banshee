@@ -111,10 +111,8 @@ mod tests {
 
     #[test]
     fn a_closed_port_names_the_host() {
-        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-        let base_url = format!("http://{}/v1", listener.local_addr().unwrap());
-        drop(listener);
-        let Probe::Unreachable(reason) = probe(RemoteKey::Stt, &base_url, FAKE_KEY) else {
+        let base_url = crate::test_support::UNREACHABLE_BASE_URL;
+        let Probe::Unreachable(reason) = probe(RemoteKey::Stt, base_url, FAKE_KEY) else {
             panic!("a closed port is unreachable");
         };
         assert!(reason.contains("127.0.0.1"), "{reason}");
