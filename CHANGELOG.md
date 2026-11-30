@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-11-30
+
 ### Added
 
 - **A download shows its speed and the time left,** on History and under the voice or model that started it.
@@ -1724,7 +1726,8 @@ First public release. macOS only for now; Windows and Linux support is planned.
 - Configurable VAD threshold via `config.toml` and the `banshee.configure` RPC,
   reported back through `banshee status`.
 
-[Unreleased]: https://github.com/yamanahlawat/banshee/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/yamanahlawat/banshee/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/yamanahlawat/banshee/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/yamanahlawat/banshee/compare/v0.16.3...v0.17.0
 [0.16.3]: https://github.com/yamanahlawat/banshee/compare/v0.16.2...v0.16.3
 [0.16.2]: https://github.com/yamanahlawat/banshee/compare/v0.16.1...v0.16.2
