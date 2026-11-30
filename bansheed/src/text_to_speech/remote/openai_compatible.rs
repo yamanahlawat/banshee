@@ -1145,9 +1145,7 @@ mod tests {
 
     #[test]
     fn a_server_that_is_not_there_names_the_host() {
-        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-        let base_url = format!("http://{}/v1", listener.local_addr().unwrap());
-        drop(listener);
+        let base_url = crate::test_support::UNREACHABLE_BASE_URL.to_string();
         let built = built(base_url, "", false);
         let _utterance = built.backend.start("Hello.", None).unwrap();
         let reason = failure(&built.faults);
@@ -1849,7 +1847,7 @@ mod tests {
     #[tokio::test(flavor = "multi_thread")]
     async fn a_remote_speaker_dropped_on_a_runtime_worker_returns() {
         let remote = RemoteTtsConfig {
-            base_url: "http://127.0.0.1:9/v1".to_string(),
+            base_url: crate::test_support::UNREACHABLE_BASE_URL.to_string(),
             voice: "alloy".to_string(),
             ..RemoteTtsConfig::default()
         };
@@ -1911,25 +1909,27 @@ mod tests {
             stream
                 .set_read_timeout(Some(Duration::from_secs(10)))
                 .unwrap();
+            let started = std::time::Instant::now();
             let mut total = 0;
             let mut buffer = vec![0; 64 * 1024];
-            while let Ok(read) = stream.read(&mut buffer) {
-                if read == 0 {
-                    break;
+            let ended = loop {
+                match stream.read(&mut buffer) {
+                    Ok(0) => break "the client closed the connection".to_string(),
+                    Ok(read) => total += read,
+                    Err(error) => break format!("the read failed: {error}"),
                 }
-                total += read;
-            }
-            total
+            };
+            (total, ended, started.elapsed())
         });
         let built = built(base_url, "", false);
         let mut utterance = built.backend.speak(&"a".repeat(16_000_000)).unwrap();
         accepting.recv_timeout(Duration::from_secs(5)).unwrap();
         utterance.stop();
         read.send(()).unwrap();
-        let received = received.join().unwrap();
+        let (received, ended, took) = received.join().unwrap();
         assert!(
             received < 8_000_000,
-            "{received} of 16 MB reached the server after the stop"
+            "{received} of 16 MB reached the server after the stop; after {took:?}, {ended}"
         );
     }
 
